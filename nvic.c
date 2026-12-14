@@ -20,7 +20,7 @@ void nvicDisable(uint8_t irq) {
 
 void nvicSetPriority(uint8_t irq, uint8_t priority) {
     uint8_t regIndex = irq / 4;
-    uint8_t bitShift = (irq % 4) * 8 + 5;
+    uint8_t bitShift = (irq % 4) * 8 + 5;       //priority is the top 3 bits (0-7)
     vuint32 *priReg = (vuint32 *)(NVIC_PRI_BASE + 4 * regIndex);
 
     *priReg = (*priReg & ~(0x7U << bitShift)) | ((priority & 0x7U) << bitShift);

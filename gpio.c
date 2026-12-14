@@ -136,7 +136,7 @@ static void setODrain_base(uint32_t base, uint8_t pins, bool drain) {
 
 static void setInterrupt_base(uint32_t base, uint8_t pins, GpioIntType intType) {
     *(vuint32 *)(base + IM_OFFSET)  &= ~pins;   // mask during config
-    *(vuint32 *)(base + ICR_OFFSET)  = pins;     // clear any pending
+    *(vuint32 *)(base + ICR_OFFSET)  = pins;     // clear any pending (write 1 to clear)
     vuint32 *IS_REG  = (vuint32 *)(base + IS_OFFSET);
     vuint32 *IBE_REG = (vuint32 *)(base + IBE_OFFSET);
     vuint32 *IEV_REG = (vuint32 *)(base + IEV_OFFSET);
@@ -218,6 +218,8 @@ GpioStatus gpioInit(GpioConfig *cfg) {
     setADC_base(base, cfg->pins, cfg->adc);
     setDMA_base(base, cfg->pins, cfg->dma);
     setMode_base(base, cfg->pins, cfg->mode); //last step of configuration
+
+    //for pins that are auto-unlocked, make sure to lock after finishing configuration
 
     return GPIO_OK; 
 }

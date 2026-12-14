@@ -14,5 +14,6 @@
 #include "gpio.h"           // General Purpose I/O pin configuration and control
 #include "nvic.h"           // Nested Vectored Interrupt Controller functions
 #include "systick.h"        // SysTick timer configuration and control
+#include "uart.h"           // UART serial configuration and control
 
-#endif 
+#endif

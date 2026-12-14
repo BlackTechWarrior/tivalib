@@ -22,14 +22,15 @@
 #include <stdbool.h>
 #include "systick.h"
 #include "clock.h"
+#include "tm4c123gh6pm.h"
 
 // === Private Data ===========================================================
 
 static uint32_t      currentPeriodUs = 0;
 static SystickClkSrc currentSrc      = SYSTICK_SYSCLK;
 
-// Register addresses (ARM Cortex-M4 core, not peripheral â€” no base+offset)
-#define STCTRL          (*((vuint32 *)0xE000E010))
+// Register addresses (ARM Cortex-M4 core)
+#define STCTRL          NVIC_ST_CTRL_R  //checking if we can use the values directly
 #define STRELOAD        (*((vuint32 *)0xE000E014))
 #define STCURRENT       (*((vuint32 *)0xE000E018))
 #define SYSPRI3         (*((vuint32 *)0xE000ED20))
